@@ -1,0 +1,108 @@
+const websites = [
+  {
+    name: "Portfolio",
+    url: "https://shiro-go.github.io/Portfolio/",
+    status: "online"
+  },
+  {
+    name: "Todo List",
+    url: "https://shiro-go.github.io/todo-list/",
+    status: "online"
+  },
+  {
+    name: "Markdown Visualizer",
+    url: "https://shiro-go.github.io/markdown-visualizer/",
+    status: "online"
+  },
+  {
+    name: "About Me / Shiro",
+    url: "https://shiro-go.github.io/Shiro/",
+    status: "online"
+  }
+];
+
+const otherProjects = [
+  {
+    name: "3D Game Wolfenstein Like",
+    type: "Python / Pygame",
+    url: "https://github.com/Shiro-go/3d-game-wolfenstein-like"
+  },
+  {
+    name: "Sorting Visualizer",
+    type: "C / Terminal",
+    url: "https://github.com/Shiro-go/Sorting-visualizer"
+  }
+];
+
+const websiteList = document.getElementById("website-list");
+const repoList = document.getElementById("repo-list");
+
+function createStatusClass(status) {
+  if (status === "online") return "status-online";
+  if (status === "offline") return "status-offline";
+  return "status-outdated";
+}
+
+function createWebsiteRow(project) {
+  const row = document.createElement("div");
+  row.className = "project-row";
+
+  const left = document.createElement("div");
+  left.className = "project-left";
+
+  const title = document.createElement("div");
+  title.className = "project-title";
+  title.textContent = project.name;
+
+  const link = document.createElement("a");
+  link.className = "project-link";
+  link.href = project.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = project.url;
+
+  const badge = document.createElement("div");
+  badge.className = `status-badge ${createStatusClass(project.status)}`;
+  badge.textContent = project.status;
+
+  left.appendChild(title);
+  left.appendChild(link);
+  row.appendChild(left);
+  row.appendChild(badge);
+
+  return row;
+}
+
+function createRepoRow(project) {
+  const row = document.createElement("div");
+  row.className = "repo-row";
+
+  const title = document.createElement("div");
+  title.className = "repo-title";
+  title.textContent = project.name;
+
+  const type = document.createElement("div");
+  type.className = "repo-type";
+  type.textContent = project.type;
+
+  const link = document.createElement("a");
+  link.className = "repo-anchor";
+  link.href = project.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "View on GitHub";
+
+  row.appendChild(title);
+  row.appendChild(type);
+  row.appendChild(link);
+
+  return row;
+}
+
+websites.forEach((project) => {
+  websiteList.appendChild(createWebsiteRow(project));
+});
+
+otherProjects.forEach((project) => {
+  repoList.appendChild(createRepoRow(project));
+});
