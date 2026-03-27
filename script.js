@@ -1,4 +1,9 @@
 const websites = [
+    {
+    name: "About Me / Shiro",
+    url: "https://shiro-go.github.io/Shiro/",
+    status: "online"
+  },
   {
     name: "Portfolio",
     url: "https://shiro-go.github.io/Portfolio/",
@@ -12,11 +17,6 @@ const websites = [
   {
     name: "Markdown Visualizer",
     url: "https://shiro-go.github.io/markdown-visualizer/",
-    status: "online"
-  },
-  {
-    name: "About Me / Shiro",
-    url: "https://shiro-go.github.io/Shiro/",
     status: "online"
   }
 ];
