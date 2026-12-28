@@ -2,22 +2,22 @@ const websites = [
     {
     name: "About Me / Shiro",
     url: "https://shiro-go.github.io/Shiro/",
-    status: "online"
+    status: "published"
   },
   {
     name: "Portfolio",
     url: "https://shiro-go.github.io/Portfolio/",
-    status: "online"
+    status: "published"
   },
   {
     name: "Todo List",
     url: "https://shiro-go.github.io/todo-list/",
-    status: "online"
+    status: "published"
   },
   {
     name: "Markdown Visualizer",
     url: "https://shiro-go.github.io/markdown-visualizer/",
-    status: "online"
+    status: "published"
   }
 ];
 
@@ -38,7 +38,7 @@ const websiteList = document.getElementById("website-list");
 const repoList = document.getElementById("repo-list");
 
 function createStatusClass(status) {
-  if (status === "online") return "status-online";
+  if (status === "published") return "status-online";
   if (status === "offline") return "status-offline";
   return "status-outdated";
 }
@@ -99,10 +99,25 @@ function createRepoRow(project) {
   return row;
 }
 
-websites.forEach((project) => {
-  websiteList.appendChild(createWebsiteRow(project));
-});
+function renderProjects() {
+  const query = document.getElementById("projectSearch").value.trim().toLowerCase();
+  for (const [list, projects, createRow] of [
+    [websiteList, websites, createWebsiteRow],
+    [repoList, otherProjects, createRepoRow]
+  ]) {
+    list.replaceChildren();
+    const matches = projects.filter(project =>
+      [project.name, project.type, project.url].join(" ").toLowerCase().includes(query)
+    );
+    matches.forEach(project => list.appendChild(createRow(project)));
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "project-empty";
+      empty.textContent = "No matching projects.";
+      list.appendChild(empty);
+    }
+  }
+}
 
-otherProjects.forEach((project) => {
-  repoList.appendChild(createRepoRow(project));
-});
+document.getElementById("projectSearch").addEventListener("input", renderProjects);
+renderProjects();

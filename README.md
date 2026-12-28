@@ -10,6 +10,8 @@ It includes:
 - an introduction / about me section
 - a list of live websites with project status
 - a list of other projects linking to GitHub repositories
+- instant search across both project lists
+- reduced-motion support and keyboard-friendly search
 - a responsive layout for desktop and mobile
 - a consistent neon blue visual identity
 
@@ -25,7 +27,7 @@ A quick presentation covering my profile, interests, and development direction.
 ### Websites
 A list of deployed projects with status badges such as:
 
-- Online
+- Published (configured link, not a live uptime check)
 - Offline
 - Outdated
 
