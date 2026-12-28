@@ -73,3 +73,7 @@ It is designed to be direct, visually recognizable, and easy to navigate.
 **Shiro**
 
 - GitHub: [Shiro-go](https://github.com/Shiro-go)
+
+## Contact
+
+The contact section includes an email link with a prefilled website-contact subject. It opens the visitor's email client; the site does not send mail itself.
